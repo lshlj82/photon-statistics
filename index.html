@@ -122,6 +122,7 @@ table.cmp{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:
 table.cmp th,table.cmp td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
 table.cmp th{font-weight:600}
 table.cmp td:first-child{color:var(--muted);white-space:nowrap}
+[hidden]{display:none !important}
 .verdict{font-family:var(--sans);font-size:1rem;font-weight:500;margin:.85rem 0 0;max-width:40rem}
 
 footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;font-family:var(--sans);font-size:.9rem;color:var(--muted)}
@@ -434,16 +435,24 @@ html :lang(ko) em, html[data-lang="ko"] em{font-weight:600}
 
   <div class="fig">
     <div>
-      <div class="canvas-holder"><canvas id="geoCanvas" aria-label="Cross-section of the box showing a chunk of the shell at angle theta and the hole's apparent area"></canvas></div>
+      <div class="canvas-holder"><canvas id="geoCanvas" aria-label="The box of photons, as a cross-section or in 3D, showing a chunk of the shell at angle theta and the hole's apparent area"></canvas></div>
       <div class="legend" data-k="k54">
         <span><span class="swatch" style="background:var(--planck)"></span>The chunk, volume \(R^2\sin\theta\,d\theta\,d\phi\,c\,dt\)</span>
         <span><span class="swatch line" style="background:var(--cool)"></span>The hole as seen from the chunk, \(A\cos\theta\)</span>
       </div>
     </div>
     <div class="panel">
+      <div class="ctl btns" role="group" aria-label="View">
+        <button type="button" data-gv="2d" aria-pressed="true" data-k="k133">Cross-section</button>
+        <button type="button" data-gv="3d" data-k="k134">3D</button>
+      </div>
       <div class="ctl">
         <label for="thS"><span data-k="k55"><span class="lt">Angle \(\theta\)</span></span> <output id="thOut"></output></label>
         <input type="range" id="thS" min="0" max="89" step="1" value="35">
+      </div>
+      <div class="ctl" id="phiCtl" hidden>
+        <label for="phiS"><span data-k="k135"><span class="lt">Azimuth \(\phi\) of the chunk</span></span> <output id="phiOut">50°</output></label>
+        <input type="range" id="phiS" min="0" max="359" step="1" value="50">
       </div>
       <dl class="stats">
         <dt data-k="k56">Apparent hole area</dt><dd id="gA">–</dd>
@@ -470,6 +479,10 @@ html :lang(ko) em, html[data-lang="ko"] em{font-weight:600}
       </div>
     </div>
     <div class="panel">
+      <div class="ctl btns" role="group" aria-label="View">
+        <button type="button" data-bv="2d" aria-pressed="true" data-k="k136">Front view</button>
+        <button type="button" data-bv="3d" data-k="k137">3D</button>
+      </div>
       <div class="ctl btns">
         <button type="button" id="simPlay">Pause</button>
         <button type="button" id="simReset" data-k="k63">Reset counts</button>
@@ -487,7 +500,7 @@ html :lang(ko) em, html[data-lang="ko"] em{font-weight:600}
         <dt>\(\tfrac14 (N/V)\,c\,A\)</dt><dd id="simPred">–</dd>
         <dt data-k="k69">Ratio</dt><dd id="simRatio">–</dd>
       </dl>
-      <p class="cap" style="margin:.75rem 0 0" data-k="k70">Rates are per unit of simulation time, with \(c = 0.45\) box lengths per unit. The view is from the front, so photons at all depths overlap; only 1 in 5 is drawn.</p>
+      <p class="cap" style="margin:.75rem 0 0" data-k="k70">Rates are per unit of simulation time, with \(c = 0.45\) box lengths per unit. In the front view photons at all depths overlap and only 1 in 5 is drawn; the 3D view draws 1 in 4, nearer ones larger and darker, and can be rotated by dragging.</p>
     </div>
   </div>
 
@@ -1031,7 +1044,80 @@ function geoRender(){
   c.strokeStyle=C.planck; c.lineWidth=1.6;
   for (let k=0;k<3;k++){ const yy = hy - 10 + k*10, ang = (-25 + k*25)*Math.PI/180; c.beginPath(); for (let t=0;t<=48;t+=2){ const x = hx+10+t*Math.cos(ang) - Math.sin(ang)*Math.sin(t/4)*3, y = yy + t*Math.sin(ang) + Math.cos(ang)*Math.sin(t/4)*3; t?c.lineTo(x,y):c.moveTo(x,y); } c.stroke(); }
 }
-$('thS').addEventListener('input', e => { thDeg = +e.target.value; geoRender(); });
+$('thS').addEventListener('input', e => { thDeg = +e.target.value; geoDraw(); });
+/* 3D view of the same geometry: hemispherical shell, the ring at angle theta, the chunk, and the hole's apparent shape */
+const G3 = {mode:'2d', phi:50, yaw:-2.65, pitch:0.3, drag:null, spin:!matchMedia('(prefers-reduced-motion: reduce)').matches, vis:false};
+function geo3Render(){
+  const c = geoCtx; if (!c) return;
+  const W=640, H=400, th = thDeg*Math.PI/180, ph = G3.phi*Math.PI/180;
+  c.clearRect(0,0,W,H); c.fillStyle=C.surface; c.fillRect(0,0,W,H);
+  const cy = Math.cos(G3.yaw), sy = Math.sin(G3.yaw), cp = Math.cos(G3.pitch), sp = Math.sin(G3.pitch);
+  // world: x = inward normal of the wall (into the box), z up; the hole is at the origin
+  const sc = 100, ox = 330, oy = 195;
+  const P = (x,y,z) => { const X1 = x*cy - y*sy, Y1 = x*sy + y*cy; return [ox + X1*sc, oy - (z*cp - Y1*sp)*sc, Y1*cp + z*sp]; };
+  const R = 1.25, cdt = 0.16, a = 0.16;
+  const S = (r,t,f) => P(r*Math.cos(t), r*Math.sin(t)*Math.cos(f), r*Math.sin(t)*Math.sin(f));
+  const poly = (pts, fill, alpha) => { c.globalAlpha = alpha; c.fillStyle = fill; c.beginPath(); pts.forEach((p,i) => i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); c.closePath(); c.fill(); c.globalAlpha = 1; };
+  const line = (pts, col, w, dash, alpha) => { c.globalAlpha = alpha==null ? 1 : alpha; c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash||[]); c.beginPath(); pts.forEach((p,i) => i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; };
+  // the wall with the hole, a square in the plane x = 0
+  const Lw = 1.45, outside = P(1,0,0)[2] > P(0,0,0)[2];   // outside: we look at the wall from outside the box
+  const wall = () => { poly([P(0,-Lw,-Lw),P(0,Lw,-Lw),P(0,Lw,Lw),P(0,-Lw,Lw)], C.band, outside ? 0.55 : 0.9);
+    line([P(0,-Lw,-Lw),P(0,Lw,-Lw),P(0,Lw,Lw),P(0,-Lw,Lw),P(0,-Lw,-Lw)], C.ink, 2.5); };
+  const leaving = () => { for (const [y,z] of [[0,0],[0.07,0.06],[-0.06,-0.05]]) { const pts=[]; for (let s=0;s<=20;s++){ const x = -0.05 - s*0.022; pts.push(P(x, y + 0.02*Math.sin(s*0.9), z + 0.02*Math.cos(s*0.9))); } line(pts, C.planck, 1.5); } };
+  if (!outside){ leaving(); wall(); }
+  // hemisphere wireframe
+  for (let k=0;k<12;k++){ const f = k/12*2*Math.PI, pts=[]; for (let q=0;q<=30;q++) pts.push(S(R, q/30*Math.PI/2, f)); line(pts, C.rule, 1); }
+  for (const t of [30,60,90]){ const pts=[]; for (let q=0;q<=72;q++) pts.push(S(R, t*Math.PI/180, q/72*2*Math.PI)); line(pts, C.rule, 1); }
+  // the ring of chunks at angle theta (what the integral over phi adds up)
+  const dth = 7*Math.PI/180, t0 = Math.max(0, th - dth/2), t1 = th + dth/2, Rm = R + cdt/2;
+  for (let k=0;k<72;k++){ const f0 = k/72*2*Math.PI, f1 = (k+1)/72*2*Math.PI;
+    poly([S(Rm,t0,f0),S(Rm,t0,f1),S(Rm,t1,f1),S(Rm,t1,f0)], C.planck, 0.22); }
+  // normal axis and the line to the chunk
+  line([P(0,0,0), P(R+cdt+0.25,0,0)], C.ink, 1.2, [5,4]);
+  const pc = S(Rm, th, ph), o = P(0,0,0);
+  line([o, pc], C.planck, 1.8);
+  // angle arc between the normal and the line of sight
+  { const pts=[]; for (let q=0;q<=20;q++) pts.push(S(0.42, q/20*th, ph)); line(pts, C.ink, 1.2); const m = S(0.55, th/2, ph); c.fillStyle = C.ink; rich(c, m[0], m[1]+5, 16, [['θ','i']], 'center'); }
+  // the chunk itself: a small block dtheta x dphi x c dt
+  const dph = 14*Math.PI/180, f0 = ph - dph/2, f1 = ph + dph/2, r0 = R, r1 = R + cdt;
+  const faces = [[[r0,t0,f0],[r0,t0,f1],[r0,t1,f1],[r0,t1,f0]], [[r1,t0,f0],[r1,t0,f1],[r1,t1,f1],[r1,t1,f0]],
+    [[r0,t0,f0],[r1,t0,f0],[r1,t1,f0],[r0,t1,f0]], [[r0,t0,f1],[r1,t0,f1],[r1,t1,f1],[r0,t1,f1]],
+    [[r0,t0,f0],[r1,t0,f0],[r1,t0,f1],[r0,t0,f1]], [[r0,t1,f0],[r1,t1,f0],[r1,t1,f1],[r0,t1,f1]]].map(fc => { const pts = fc.map(v => S(...v)); return [pts, pts.reduce((s,p)=>s+p[2],0)/4]; });
+  faces.sort((u,v) => v[1]-u[1]).forEach(([pts],i) => { poly(pts, C.planck, 0.75 + 0.04*i); line([...pts, pts[0]], C.surface, 0.6, [], 0.6); });
+  // the hole: a disk in the wall
+  if (outside) wall();
+  const hole = []; for (let q=0;q<=48;q++){ const u = q/48*2*Math.PI; hole.push(P(0, a*Math.cos(u), a*Math.sin(u))); }
+  poly(hole, C.cool, 0.9);
+  // its apparent shape seen from the chunk: the disk projected onto the plane perpendicular to the line of sight
+  const ux = Math.cos(th), uy = Math.sin(th)*Math.cos(ph), uz = Math.sin(th)*Math.sin(ph), d = 0.45;
+  const app = []; for (let q=0;q<=48;q++){ const u = q/48*2*Math.PI, x=0, y=a*Math.cos(u), z=a*Math.sin(u), dot = x*ux+y*uy+z*uz;
+    app.push(P(x - dot*ux + d*ux, y - dot*uy + d*uy, z - dot*uz + d*uz)); }
+  line(app, C.cool, 2.2); poly(app, C.cool, 0.15);
+  for (const q of [0,12,24,36]) line([hole[q], app[q]], C.cool, 1, [2,3], 0.8);
+  // photons leaving through the hole, outward (-x)
+  if (outside) leaving();
+  // labels
+  c.fillStyle = C.cool; const pa = app[6]; rich(c, pa[0]+8, pa[1]-8, 14, [['A','i'],[' cos ','r'],['θ','i']], 'left');
+  c.fillStyle = C.planck; const lr = S(R*0.55, th, ph); rich(c, lr[0]+6, lr[1]-6, 16, [['R','i']], 'left');
+  const pk = S(R+cdt+0.12, th, ph); c.fillStyle = C.ink; rich(c, pk[0], pk[1], 14, [[tr('chunk','덩어리'),'s']], 'center');
+  c.fillStyle = C.muted; c.font = '12px '+SANS; c.textAlign = 'left';
+  c.fillText(tr('Wall with the hole (blue); the ring is every chunk at this θ','구멍이 난 벽(파란색); 고리는 같은 θ의 모든 덩어리'), 12, H-30);
+  c.fillText(tr('3D: drag to rotate','3차원: 끌어서 돌리기'), 12, H-12);
+}
+function geoDraw(){ if (G3.mode==='3d') { geoRender(); geo3Render(); } else geoRender();
+  document.querySelectorAll('[data-gv]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gv===G3.mode)));
+  $('phiCtl').hidden = G3.mode !== '3d'; }
+document.querySelectorAll('[data-gv]').forEach(b => b.addEventListener('click', () => { G3.mode = b.dataset.gv; geoDraw(); }));
+$('phiS').addEventListener('input', e => { G3.phi = +e.target.value; $('phiOut').textContent = G3.phi + '°'; geoDraw(); });
+(function(){ const cv = $('geoCanvas');
+  cv.addEventListener('pointerdown', e => { if (G3.mode !== '3d') return; G3.drag = [e.clientX, e.clientY, G3.yaw, G3.pitch]; G3.spin = false; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', e => { if (G3.mode==='3d') cv.style.cursor = G3.drag ? 'grabbing' : 'grab'; else cv.style.cursor = ''; if (!G3.drag) return; const [x0,y0,yw,pt] = G3.drag; G3.yaw = yw - (e.clientX-x0)*0.01; G3.pitch = Math.max(-0.6, Math.min(1.3, pt + (e.clientY-y0)*0.01)); geo3Render(); });
+  const end = () => { G3.drag = null; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('touchmove', e => { if (G3.drag) e.preventDefault(); }, {passive:false});
+  new IntersectionObserver(es => es.forEach(e => G3.vis = e.isIntersecting)).observe(cv);
+  let last = performance.now(); (function loop(now){ if (G3.mode==='3d' && G3.spin && G3.vis && geoCtx){ G3.yaw += (now-last)/1000*0.2; geo3Render(); } last = now; requestAnimationFrame(loop); })(performance.now());
+})();
+
 
 /* ================= HOLE: SIMULATION ================= */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1055,7 +1141,7 @@ function simStep(dt){
       if (yc > a0 && yc < a1 && zc > a0 && zc < a1){
         const th = Math.acos(Math.min(1, p.vx/SIM.c));
         SIM.bins[Math.min(8, Math.floor(th/(Math.PI/18)))]++; SIM.esc++;
-        if (SIM.trails.length < 80) SIM.trails.push({x:1, y:yc, vx:p.vx, vy:p.vy, age:0});
+        if (SIM.trails.length < 80) SIM.trails.push({x:1, y:yc, z:zc, vx:p.vx, vy:p.vy, vz:p.vz, y1:yc, z1:zc, age:0});
         // replacement photon enters through the hole, cosine-weighted (Lambert), as from a black surface at the same T
         const r2 = Math.random(), cosT = Math.sqrt(1-r2), sinT = Math.sqrt(r2), ph2 = 2*Math.PI*Math.random();
         p.vx = -SIM.c*cosT; p.vy = SIM.c*sinT*Math.cos(ph2); p.vz = SIM.c*sinT*Math.sin(ph2);
@@ -1068,7 +1154,7 @@ function simStep(dt){
     if (p.y < 0){ p.y = -p.y; p.vy = -p.vy; } else if (p.y > 1){ p.y = 2 - p.y; p.vy = -p.vy; }
     if (p.z < 0){ p.z = -p.z; p.vz = -p.vz; } else if (p.z > 1){ p.z = 2 - p.z; p.vz = -p.vz; }
   }
-  SIM.trails.forEach(t => { t.x += t.vx*dt; t.y += t.vy*dt; t.age += dt; });
+  SIM.trails.forEach(t => { t.x += t.vx*dt; t.y += t.vy*dt; t.z += t.vz*dt; t.age += dt; });
   SIM.trails = SIM.trails.filter(t => t.age < 2.2);
   SIM.t += dt;
 }
@@ -1081,7 +1167,47 @@ function simStats(){
   $('simSpeedOut').textContent = SIM.speed.toFixed(2) + '×';
   $('simPlay').textContent = SIM.running ? tr('Pause','일시 정지') : tr('Play','재생');
 }
+const BV = {mode:'2d', yaw:0.6, pitch:0.38, drag:null};
+function box3Draw(){
+  const c = boxCtx; if (!c) return;
+  const W=640, H=330, S=165, ox=235, oy=170;
+  const cy = Math.cos(BV.yaw), sy = Math.sin(BV.yaw), cp = Math.cos(BV.pitch), sp = Math.sin(BV.pitch);
+  // box coordinates 0..1; y is up, x points to the wall with the hole
+  const P = (x,y,z) => { const u = x-0.5, v = y-0.5, w = z-0.5, X = u*cy + w*sy, Zd = -u*sy + w*cy; return [ox + X*S, oy - (v*cp - Zd*sp)*S, v*sp + Zd*cp]; };
+  c.clearRect(0,0,W,H); c.fillStyle=C.surface; c.fillRect(0,0,W,H);
+  const faces = [[[0,0,0],[0,1,0],[0,1,1],[0,0,1]], [[1,0,0],[1,1,0],[1,1,1],[1,0,1]], [[0,0,0],[1,0,0],[1,0,1],[0,0,1]],
+                 [[0,1,0],[1,1,0],[1,1,1],[0,1,1]], [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], [[0,0,1],[1,0,1],[1,1,1],[0,1,1]]];
+  const fc = faces.map(f => { const pts = f.map(v => P(...v)); return {pts, d: pts.reduce((a,p)=>a+p[2],0)/4, hole: f.every(v => v[0]===1)}; });
+  const center = P(0.5,0.5,0.5)[2];
+  const path = pts => { c.beginPath(); pts.forEach((p,i) => i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); c.closePath(); };
+  const a0 = 0.5 - SIM.a/2, a1 = 0.5 + SIM.a/2, hole = [P(1,a0,a0),P(1,a1,a0),P(1,a1,a1),P(1,a0,a1)];
+  const holeBack = fc[1].d > center;
+  // back faces
+  fc.filter(f => f.d > center).forEach(f => { c.fillStyle = C.band; c.globalAlpha = 0.85; path(f.pts); c.fill(); c.globalAlpha = 1; });
+  if (holeBack){ c.fillStyle = C.surface; path(hole); c.fill(); c.strokeStyle = C.cool; c.lineWidth = 2.5; path(hole); c.stroke(); }
+  // escaped photons that are behind the box are drawn first
+  const trail = (t, front) => { const pa = P(1, t.y1, t.z1), pb = P(t.x, t.y, t.z); if ((pb[2] < center) !== front) return;
+    c.globalAlpha = Math.max(0, 1 - t.age/2.2); c.strokeStyle = C.planck; c.lineWidth = 1.8; c.beginPath(); c.moveTo(pa[0],pa[1]); c.lineTo(pb[0],pb[1]); c.stroke();
+    c.fillStyle = C.planck; c.beginPath(); c.arc(pb[0], pb[1], 2.8, 0, 7); c.fill(); c.globalAlpha = 1; };
+  SIM.trails.forEach(t => trail(t, false));
+  // photons, far to near, shaded by depth
+  const pts = []; for (let i=0;i<SIM.N;i+=4){ const p = SIM.ph[i], q = P(p.x,p.y,p.z); pts.push(q); }
+  pts.sort((u,v) => v[2]-u[2]);
+  const dr = 0.9; c.fillStyle = C.planck;
+  for (const q of pts){ const t = Math.max(0, Math.min(1, (q[2]+dr)/(2*dr))); c.globalAlpha = 0.95 - 0.6*t; c.beginPath(); c.arc(q[0], q[1], 2.3 - 0.9*t, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+  // front faces: only outlines, plus the hole
+  if (!holeBack){ c.fillStyle = C.cool; c.globalAlpha = 0.12; path(hole); c.fill(); c.globalAlpha = 1; c.strokeStyle = C.cool; c.lineWidth = 2.5; path(hole); c.stroke(); }
+  c.strokeStyle = C.ink; c.lineWidth = 2;
+  const edges = [[[0,0,0],[1,0,0]],[[0,1,0],[1,1,0]],[[0,0,1],[1,0,1]],[[0,1,1],[1,1,1]],[[0,0,0],[0,1,0]],[[1,0,0],[1,1,0]],[[0,0,1],[0,1,1]],[[1,0,1],[1,1,1]],[[0,0,0],[0,0,1]],[[1,0,0],[1,0,1]],[[0,1,0],[0,1,1]],[[1,1,0],[1,1,1]]];
+  edges.forEach(([u,v]) => { const a = P(...u), b = P(...v), back = (a[2]+b[2])/2 > center + 0.05; c.globalAlpha = back ? 0.45 : 1; c.lineWidth = back ? 1.2 : 2; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke(); });
+  c.globalAlpha = 1;
+  SIM.trails.forEach(t => trail(t, true));
+  const hc = P(1, a0, 0.5); c.fillStyle = C.cool; c.font = '12px '+SANS; c.textAlign = 'center'; c.fillText(tr('Hole','구멍'), hc[0], hc[1] + 16);
+  c.fillStyle = C.muted; c.textAlign = 'left'; c.fillText(tr('Box in 3D: drag to rotate','상자 (3차원): 끌어서 돌리기'), 12, 18);
+}
 function boxDraw(){
+  if (BV.mode === '3d') return box3Draw();
   const c = boxCtx; if (!c) return;
   const W=640,H=330, S=280, x0=40, y0=(H-S)/2;
   c.clearRect(0,0,W,H); c.fillStyle=C.surface; c.fillRect(0,0,W,H);
@@ -1140,6 +1266,13 @@ function simLoop(now){
 $('simPlay').addEventListener('click', () => { SIM.running = !SIM.running; simLast = performance.now(); simStats(); });
 $('simReset').addEventListener('click', () => { simReset(); histDraw(); simStats(); });
 $('simSpeed').addEventListener('input', e => { SIM.speed = +e.target.value; simStats(); });
+document.querySelectorAll('[data-bv]').forEach(b => b.addEventListener('click', () => { BV.mode = b.dataset.bv; document.querySelectorAll('[data-bv]').forEach(q => q.setAttribute('aria-pressed', String(q.dataset.bv===BV.mode))); $('boxCanvas').style.cursor = BV.mode==='3d' ? 'grab' : ''; boxDraw(); }));
+(function(){ const cv = $('boxCanvas');
+  cv.addEventListener('pointerdown', e => { if (BV.mode !== '3d') return; BV.drag = [e.clientX, e.clientY, BV.yaw, BV.pitch]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', e => { if (!BV.drag) return; const [x0,y0,yw,pt] = BV.drag; BV.yaw = yw + (e.clientX-x0)*0.01; BV.pitch = Math.max(-1.2, Math.min(1.2, pt + (e.clientY-y0)*0.01)); boxDraw(); });
+  const end = () => { if (BV.drag){ BV.drag = null; cv.style.cursor = 'grab'; } }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('touchmove', e => { if (BV.drag) e.preventDefault(); }, {passive:false});
+})();
 
 
 /* ================= ORBIT DIAGRAM ================= */
@@ -1276,7 +1409,7 @@ function layout(){
   lagCtx = fit($('lagCanvas'), 640, 380);
   redrawAll();
 }
-function redrawAll(){ modeRender(); specRender(); totalsRender(); advRender(); ibpRender(); lagRender(); earthRender(); geoRender(); boxDraw(); histDraw(); simStats(); orbitDraw(); }
+function redrawAll(){ modeRender(); specRender(); totalsRender(); advRender(); ibpRender(); lagRender(); earthRender(); geoDraw(); boxDraw(); histDraw(); simStats(); orbitDraw(); }
 window.addEventListener('langchange', () => { document.querySelectorAll('[data-p]').forEach(b => { const p = PRESETS.find(q => q.k===b.dataset.p); if (p) b.textContent = tr(p.name,p.ko); }); $('orbitPlay').textContent = ORB.running ? tr('Pause orbit','공전 멈춤') : tr('Play orbit','공전 재생'); redrawAll(); });
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 80); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); redrawAll(); });
@@ -1380,7 +1513,7 @@ window.I18N_KO={
 "k67": "탈출 수",
 "k68": "탈출률, 측정값",
 "k69": "비",
-"k70": "비율은 시뮬레이션 시간 단위당이며, \\(c = 0.45\\) 상자 길이/단위입니다. 정면에서 본 모습이라 모든 깊이의 광자가 겹치며, 5개 중 1개만 그렸습니다.",
+"k70": "비율은 시뮬레이션 시간 단위당이며, \\(c = 0.45\\) 상자 길이/단위입니다. 정면 보기에서는 모든 깊이의 광자가 겹치며 5개 중 1개만 그렸습니다. 3차원 보기는 4개 중 1개를 그리며, 가까운 광자일수록 크고 진하게 보이고 끌어서 돌릴 수 있습니다.",
 "k71": "이것이 1879년에 경험적으로 발견된 슈테판의 법칙입니다(“5–6–7–8”로 기억하세요). 같은 온도의 반사하지 않는(“검은”) 표면은 구멍과 같은 일률, 나아가 똑같은 스펙트럼 전체를 내야 합니다. 그렇지 않으면 그 표면을 구멍 옆에 두고 사이에 파장 필터를 놓았을 때 열역학 제2법칙이 깨집니다. 광자를 일부 반사하는 표면은 그만큼 덜 내보냅니다: 일률 \\(= \\sigma e A T^4\\)이며, \\(e\\)는 방출률입니다.",
 "k72": "태양과 지구",
 "k73": "지구는 \\(1.5 \\times 10^{8}\\ \\mathrm{km}\\) 떨어진 곳에서 햇빛을 1370 W/m²(태양 상수) 받으므로, 태양의 전체 출력은 \\(4\\pi (1.5 \\times 10^{11}\\ \\mathrm{m})^2 \\times 1370\\ \\mathrm{W/m^2} \\approx 3.9 \\times 10^{26}\\ \\mathrm{W}\\)입니다. 반지름은 약 \\(7.0 \\times 10^8\\ \\mathrm{m}\\)이므로 방출률을 1로 두면 \\(T_\\odot = (L/\\sigma A)^{1/4} \\approx 5800\\ \\mathrm{K}\\)입니다.",
@@ -1440,6 +1573,11 @@ window.I18N_KO={
 "k130": "<strong>\\(N\\) 고정 조건은? 그리고 \\(\\mu = 0\\).</strong> 원래 미분은 \\((\\partial U/\\partial V)_{S,N}\\)이므로 두 번째 multiplier를 넣어 \\(L = U - \\lambda(S - S_0) - \\nu(N - N_0)\\)로 쓸 수도 있습니다. 그러나 \\(S\\)와 \\(N\\)은 모두 \\(VT^3\\)에만 의존하므로 두 제약은 독립이 아니고(\\(\\nabla S \\parallel \\nabla N\\)), multiplier가 유일하게 정해지지 않으며 \\(\\nu = 0\\)으로 두어도 됩니다. 물리적으로는 이것이 광자의 화학 퍼텐셜 \\(\\mu = 0\\)에 대응합니다. 오일러 관계 \\(U = TS - PV + \\mu N\\)에 결과를 넣으면 \\(TS - PV = \\frac43 aT^4V - \\frac13 aT^4V = U\\)이므로 \\(\\mu N = 0\\)이고, \\(G = F + PV = -\\frac13 U + \\frac13 U = 0\\)으로도 확인됩니다. 같은 이유로, 광자 수 제약 없이 평균 에너지만 고정하고 엔트로피를 최대화하면 multiplier \\(\\beta = 1/k_{\\mathrm{B}}T\\)와 함께 Planck 분포 \\(\\bar n = 1/(e^{\\beta hf} - 1)\\)을 얻습니다. 위의 \\(\\lambda = T\\)는 같은 이야기를 에너지 표현에서 본 것입니다.",
 "k131": "\n      <thead><tr><th>방법</th><th>핵심 아이디어</th><th>드러나는 것</th></tr></thead>\n      <tbody>\n        <tr><td>연쇄 법칙</td><td>\\(V = bT^{-3}\\)에서 \\((\\partial T/\\partial V)_S = -T/3V\\)</td><td>두 효과의 경쟁</td></tr>\n        <tr><td>자연 변수</td><td>\\(U(S,V) \\propto V^{-1/3}S^{4/3}\\)</td><td>가장 정석적인 방법</td></tr>\n        <tr><td>전미분</td><td>\\(dU\\)에 \\(V\\,dT = -\\frac{T}{3}\\,dV\\) 대입</td><td>\\((\\partial U/\\partial V)_T \\ne (\\partial U/\\partial V)_S\\)</td></tr>\n        <tr><td>자유 에너지</td><td>\\(P = -(\\partial F/\\partial V)_T\\), \\(F = -\\frac13 U\\)</td><td>제약 처리가 필요 없음</td></tr>\n        <tr><td>Lagrange multiplier</td><td>\\(L = U - \\lambda(S - S_0)\\), \\(\\lambda = T\\)</td><td>Legendre 변환과 같은 구조</td></tr>\n      </tbody>\n    ",
 "k132": "다섯 방법 모두 \\(P = \\frac13 U/V\\), \\(F = -\\frac13 U\\), \\(\\mu = 0\\)을 줍니다. 자세한 유도는 설명 노트 <a href=\"photon_pressure_note.pdf\">「광자 기체의 압력과 자유 에너지」</a>(PDF)에 있습니다.",
+"k133": "단면",
+"k134": "3차원",
+"k135": "<span class=\"lt\">덩어리의 방위각 \\(\\phi\\)</span>",
+"k136": "정면",
+"k137": "3차원",
 "k89": "양자 통계에 관한 이상훈 교수의 강의 노트(7.4절, 흑체 복사, 문제 7.39, 7.40, 7.44, 7.45, 7.46 포함)와 설명 노트 「광자 기체의 압력과 자유 에너지」(Schroeder 7.45, 7.46)를 바탕으로 Claude Opus 5.5가 만들었습니다.",
 "k90": "상수: \\(h = 6.626 \\times 10^{-34}\\ \\mathrm{J\\,s}\\), \\(k_{\\mathrm{B}} = 1.381 \\times 10^{-23}\\ \\mathrm{J/K}\\), \\(c = 2.998 \\times 10^8\\ \\mathrm{m/s}\\), \\(\\sigma = 5.670 \\times 10^{-8}\\ \\mathrm{W\\,m^{-2}\\,K^{-4}}\\). 색은 CIE 1931 등색 함수의 해석적 근사(Wyman, Sloan, Shirley, 2013)를 썼습니다. 수식은 MathJax로 조판했습니다."
 };
