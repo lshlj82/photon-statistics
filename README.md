@@ -28,6 +28,14 @@ Two charts compare the classical and Planck average energy per mode and the Rayl
 
 It also works out the "do it yourself" comparison in Problem 7.45: radiation pressure in a 1500 K kiln is about 1.3 × 10<sup>−3</sup> Pa, while at the center of the Sun it is about 1.3 × 10<sup>13</sup> Pa, roughly 2000 times less than the pressure of the ionized hydrogen gas there.
 
+**Pressure and free energy, five ways.** Based on the note [`photon_pressure_note.pdf`](photon_pressure_note.pdf) (Schroeder Problems 7.45 and 7.46, in Korean). P = −(∂U/∂V)<sub>S,N</sub> = U/3V is derived by the chain rule on the adiabat VT³ = const, by writing U in its natural variables, U ∝ V<sup>−1/3</sup>S<sup>4/3</sup>, and by the total differential, and F = −U/3 both from F = U − TS and mode by mode from F = −k<sub>B</sub>T ln Z, with an integration by parts. A Lagrange multiplier ties the two problems together: the multiplier for the constraint S = S<sub>0</sub> is λ = T, so the Lagrangian becomes F + TS<sub>0</sub> and the constrained derivative of U is the ordinary derivative of F. Three figures go with it:
+
+- U against V along the adiabat and the isotherm through the same point, with the pressure split into the fixed-temperature term (−U/V) and the cooling term (+4U/3V), and a switch to a monatomic ideal gas (0 and +2U/3V).
+- The two integrands of the integration by parts, with a movable upper limit showing the boundary term dying off and the two areas becoming equal, −π⁴/45.
+- The (V, T) plane with adiabats and constant-energy curves, and a draggable point at which ∇U, λ∇S and ∇L = ∇U − λ∇S are drawn: with λ = T the T-components match, and ∇L points purely along V with length P.
+
+A closing box explains why the fixed-N condition adds nothing (∇S ∥ ∇N), how this matches μ = 0 for photons (G = F + PV = 0), and a table compares the five methods.
+
 **The cosmic background radiation.** The 2.73 K spectrum filling the universe, peaking near 1 mm.
 
 **Photons escaping through a hole.** Two illustrations accompany the derivation of the power per unit area, cU/4V = σT⁴ (Stefan's law). A geometry diagram, after the figure in the lecture notes, shows a chunk of the hemispherical shell at angle θ and the hole's apparent area A cos θ, with a slider for θ. A live simulation sends 2000 photons bouncing around a 3D box and counts those escaping through a hole in one wall: the measured rate converges to ¼(N/V)cA, and the histogram of escape angles follows sin θ cos θ. Escaped photons are replaced by photons entering through the hole with a cosine-weighted (Lambertian) direction, as if the hole opened onto radiation at the same temperature, which keeps the radiation inside uniform and isotropic. The section closes with why a blackbody must emit the same spectrum as the hole, and with emissivity.

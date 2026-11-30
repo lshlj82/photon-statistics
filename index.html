@@ -116,6 +116,12 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:v
 .glow b{display:block;font-weight:600}
 .glow span{color:var(--muted)}
 .big{font-size:clamp(2.6rem,7vw,4.2rem);line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:.25rem 0}
+.boxnote{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--cool);border-radius:8px;padding:1rem 1.25rem;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:1.25rem 0}
+table.cmp{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.9rem}
+table.cmp th,table.cmp td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+table.cmp th{font-weight:600}
+table.cmp td:first-child{color:var(--muted);white-space:nowrap}
 .verdict{font-family:var(--sans);font-size:1rem;font-weight:500;margin:.85rem 0 0;max-width:40rem}
 
 footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;font-family:var(--sans);font-size:.9rem;color:var(--muted)}
@@ -258,8 +264,8 @@ html :lang(ko) em, html[data-lang="ko"] em{font-weight:600}
     <p data-k="k35">Integrating the spectrum with \(\int_0^\infty x^3/(e^x-1)\,dx = \pi^4/15\) gives the total energy, and the rest follow:</p>
     <div class="eq"><span class="boxed">\( \displaystyle \frac{U}{V} = \frac{8\pi^5 (k_{\mathrm{B}}T)^4}{15 (hc)^3} \propto T^4 \)</span></div>
     <p data-k="k36">Doubling the temperature multiplies the energy by 16. Dimensional analysis already suggests this: each photon carries something of order \(k_{\mathrm{B}}T\), and the only relevant length is the photons’ typical wavelength \(hc/k_{\mathrm{B}}T\). The density of states (Problem 7.40) is \(g(\varepsilon) = 8\pi V\varepsilon^2/(hc)^3\).</p>
-    <div class="eq multi"><span class="eqp">\( \displaystyle C_V = 4aT^3, \)</span><span class="eqp">\( \displaystyle S = \frac{32\pi^5}{45}\,V\left(\frac{k_{\mathrm{B}}T}{hc}\right)^3 k_{\mathrm{B}}, \)</span><span class="eqp">\( \displaystyle N = 16\pi\,\zeta(3)\,V\left(\frac{k_{\mathrm{B}}T}{hc}\right)^3 \)</span></div>
-    <p data-k="k37">with \(a = 8\pi^5 k_{\mathrm{B}}^4 V/15(hc)^3\) and \(\int_0^\infty x^2/(e^x-1)\,dx = 2\zeta(3) \approx 2.404\) (Problem 7.44). \(S\) and \(N\) share the same dependence on \(V(k_{\mathrm{B}}T/hc)^3\), so the entropy per photon is a constant, \(S/N \approx 3.6\,k_{\mathrm{B}}\). For the pressure (Problem 7.45) and free energy (Problem 7.46),</p>
+    <div class="eq multi"><span class="eqp">\( \displaystyle C_V = 4aT^3V, \)</span><span class="eqp">\( \displaystyle S = \frac{32\pi^5}{45}\,V\left(\frac{k_{\mathrm{B}}T}{hc}\right)^3 k_{\mathrm{B}}, \)</span><span class="eqp">\( \displaystyle N = 16\pi\,\zeta(3)\,V\left(\frac{k_{\mathrm{B}}T}{hc}\right)^3 \)</span></div>
+    <p data-k="k37">with \(a = 8\pi^5 k_{\mathrm{B}}^4/15(hc)^3\) and \(\int_0^\infty x^2/(e^x-1)\,dx = 2\zeta(3) \approx 2.404\) (Problem 7.44). \(S\) and \(N\) share the same dependence on \(V(k_{\mathrm{B}}T/hc)^3\), so the entropy per photon is a constant, \(S/N \approx 3.6\,k_{\mathrm{B}}\). For the pressure (Problem 7.45) and free energy (Problem 7.46), worked out <a href="#pressure">below</a>,</p>
     <div class="eq multi"><span class="eqp">\( \displaystyle P = -\left(\frac{\partial U}{\partial V}\right)_{S,N} = \frac13\,\frac{U}{V}, \)</span><span class="eqp">\( \displaystyle F = U - TS = -\frac13 U \)</span></div>
     <p data-k="k38">and \(F\) can also be found mode by mode as \(-k_{\mathrm{B}}T\ln Z\), with the same result. Pick a temperature to see the numbers.</p>
   </div>
@@ -287,6 +293,128 @@ html :lang(ko) em, html[data-lang="ko"] em{font-weight:600}
     </div>
   </div>
   <p class="prose note" style="margin-top:1.25rem" data-k="k49">Problem 7.45 asks you to compare: radiation inside a 1500 K kiln exerts only about \(1.3 \times 10^{-3}\ \mathrm{Pa}\), a hundred-millionth of atmospheric pressure. At the center of the Sun, at 15 million K, radiation pressure reaches about \(1.3 \times 10^{13}\ \mathrm{Pa}\), yet the ionized hydrogen gas there (density about \(10^5\ \mathrm{kg/m^3}\)) exerts roughly \(2.5 \times 10^{16}\ \mathrm{Pa}\), about 2000 times more.</p>
+</section>
+
+<!-- ============ PRESSURE AND FREE ENERGY ============ -->
+<section id="pressure" aria-labelledby="h-pressure">
+  <h2 id="h-pressure" data-k="k92">Pressure and free energy, five ways</h2>
+  <div class="prose">
+    <p data-k="k93">Problems 7.45 and 7.46 ask for the same pressure in two ways. Write \(U = aT^4V\) with \(a = 8\pi^5k_{\mathrm{B}}^4/15(hc)^3\) \(= 4\sigma/c\) \(\approx 7.57 \times 10^{-16}\ \mathrm{J\,m^{-3}\,K^{-4}}\), so that \(S = \frac43 aT^3V\). The catch is that \(P = -(\partial U/\partial V)_{S,N}\) holds \(S\) fixed, while \(U\) is written in terms of \(T\) and \(V\). Fixing \(S\) as \(V\) changes forces \(T\) to change too. Since \(S\) and \(N\) both depend only on \(VT^3\), the two conditions are really one, the adiabat \(VT^3 = \text{const}\), or \(V = bT^{-3}\). (Photon number isn't conserved anyway: \(N\) is set by \(T\) and \(V\).)</p>
+    <h3 data-k="k94">Method 1: the chain rule</h3>
+    <p data-k="k95">On the adiabat, \((\partial T/\partial V)_S = -T/3V\). The product rule applied to \(U = aT^4\cdot V\) gives two terms:</p>
+    <div class="eq">\( \displaystyle P = -aT^4 - aV\,(4T^3)\left(-\frac{T}{3V}\right) = aT^4\left(-1 + \frac43\right) = \frac13\,aT^4 = \frac13\,\frac{U}{V}. \)</div>
+    <p data-k="k96">The first term says that at fixed temperature a bigger box holds more energy; the second says that an adiabatic expansion cools the gas and dilutes the energy. The second wins, so \(P > 0\).</p>
+    <h3 data-k="k97">Method 2: natural variables</h3>
+    <p data-k="k98">Solve \(S = \frac43 aT^3V\) for \(T\) and substitute: \(U \propto V^{-1/3}S^{4/3}\). Now \(U = U(S,V)\), so the derivative is immediate, \(P = -(\partial U/\partial V)_S = \frac13 U/V\). This is the textbook route, since \(dU = T\,dS - P\,dV + \mu\,dN\) defines \(P\) as a partial derivative of \(U(S,V,N)\). Only the exponent matters: if \(U \propto V^{\alpha}\) at fixed \(S\), then \(P = -\alpha\,U/V\). For photons \(\alpha = -1/3\); for a monatomic ideal gas, whose adiabat is \(TV^{2/3} = \text{const}\), \(\alpha = -2/3\) and \(P = \frac23 U/V\). In general \(\varepsilon \propto p^s\) gives \(P = \frac{s}{3}\,U/V\).</p>
+    <h3 data-k="k99">Method 3: the total differential</h3>
+    <p data-k="k100">From \(dU = 4aT^3V\,dT + aT^4\,dV\) and \(V\,dT = -\frac{T}{3}\,dV\) on the adiabat, \(dU = -\frac13 aT^4\,dV\). The content is that of Method 1, but it makes plain that \((\partial U/\partial V)_T \ne (\partial U/\partial V)_S\). Mistaking \((\partial U/\partial V)_T = U/V\) for the pressure gives \(P = -U/V\), wrong in both sign and size.</p>
+  </div>
+
+  <div class="fig">
+    <div>
+      <div class="canvas-holder"><canvas id="advCanvas" aria-label="Energy against volume along the adiabat and along the isotherm through the same point, with the two contributions to the pressure as bars"></canvas></div>
+      <div class="legend" data-k="k101">
+        <span><span class="swatch line" style="background:var(--planck)"></span>Adiabat, fixed \(S\)</span>
+        <span><span class="swatch dash" style="border-color:var(--cool)"></span>Isotherm, fixed \(T\)</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ctl btns" role="group" aria-label="Gas" id="advGas">
+        <button type="button" data-gas="ph" aria-pressed="true" data-k="k102">Photon gas</button>
+        <button type="button" data-gas="id" data-k="k103">Monatomic ideal gas</button>
+      </div>
+      <div class="ctl">
+        <label for="advV"><span data-k="k104"><span class="lt">Volume \(V/V_0\) along the adiabat</span></span> <output id="advVOut"></output></label>
+        <input type="range" id="advV" min="0.4" max="3" step="0.01" value="1">
+      </div>
+      <dl class="stats">
+        <dt data-k="k105">Temperature \(T/T_0\)</dt><dd id="advT">–</dd>
+        <dt data-k="k106">Energy \(U/U_0\)</dt><dd id="advU">–</dd>
+        <dt data-k="k107">\(PV/U\)</dt><dd id="advR">–</dd>
+      </dl>
+      <p class="cap" style="margin:.75rem 0 0" data-k="k108">Units: \(U_0\) and \(V_0\) at the starting point. The bars split \(P\) into the fixed-temperature term \(-(\partial U/\partial V)_T\) and the cooling term \(-(\partial U/\partial T)_V(\partial T/\partial V)_S\). For the ideal gas the first term vanishes, since its energy doesn't depend on volume at fixed \(T\) and \(N\).</p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:1.5rem">
+    <h3 data-k="k109">Problem 7.46: the free energy</h3>
+    <p data-k="k110">(a) From the definition, \(F = U - TS = aT^4V\left(1 - \frac43\right) = -\frac13 U\). (b) \(-(\partial F/\partial T)_V = \frac43 aT^3V = S\), as it should. (c) Because the natural variables of \(F\) are \(T\) and \(V\), the pressure takes one line with no constraint to handle:</p>
+    <div class="eq">\( \displaystyle P = -\left(\frac{\partial F}{\partial V}\right)_T = \frac13\,aT^4 = \frac13\,\frac{U}{V}. \)</div>
+    <p data-k="k111">(d) Mode by mode: a mode of frequency \(f\) has \(Z = \sum_n e^{-\beta nhf} = 1/(1 - e^{-\beta hf})\), so \(F_f = k_{\mathrm{B}}T\ln(1 - e^{-\beta hf})\). Summing over the octant of \(n\)-space with \(hf = hcn/2L\) and two polarizations, and substituting \(x = \beta hf\):</p>
+    <div class="eq">\( \displaystyle F = 8\pi V\,\frac{(k_{\mathrm{B}}T)^4}{(hc)^3}\int_0^\infty x^2\ln\left(1 - e^{-x}\right)dx. \)</div>
+    <p data-k="k112">Integrating by parts with \(u = \ln(1 - e^{-x})\) and \(dv = x^2\,dx\) turns this into the integral we already met for \(U\):</p>
+    <div class="eq">\( \displaystyle \int_0^\infty x^2\ln\left(1 - e^{-x}\right)dx = \Big[\tfrac13 x^3\ln\left(1 - e^{-x}\right)\Big]_0^\infty - \frac13\int_0^\infty \frac{x^3}{e^x - 1}\,dx = -\frac13\cdot\frac{\pi^4}{15}, \)</div>
+    <p data-k="k113">so \(F = -\frac13 U\), matching (a). The boundary term vanishes at both ends, and the factor \(-\frac13\) it leaves behind is the origin of \(F = -\frac13 U\) and so of \(P = \frac13 U/V\).</p>
+  </div>
+
+  <div class="fig">
+    <div>
+      <div class="canvas-holder"><canvas id="ibpCanvas" aria-label="The integrands x squared log of one minus e to the minus x, and minus one third x cubed over e to the x minus one, with shaded areas up to a cutoff"></canvas></div>
+      <div class="legend" data-k="k114">
+        <span><span class="swatch" style="background:var(--cool)"></span>\(x^2\ln(1 - e^{-x})\)</span>
+        <span><span class="swatch line" style="background:var(--planck)"></span>\(-\frac13\,x^3/(e^x - 1)\)</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ctl">
+        <label for="ibpX"><span data-k="k115"><span class="lt">Upper limit \(X\)</span></span> <output id="ibpXOut"></output></label>
+        <input type="range" id="ibpX" min="0.5" max="14" step="0.05" value="4">
+      </div>
+      <dl class="stats">
+        <dt data-k="k116">\(\int_0^X x^2\ln(1 - e^{-x})\,dx\)</dt><dd id="ibpL">–</dd>
+        <dt data-k="k117">Boundary term \(\frac13 X^3\ln(1 - e^{-X})\)</dt><dd id="ibpB">–</dd>
+        <dt data-k="k118">\(-\frac13\int_0^X x^3/(e^x - 1)\,dx\)</dt><dd id="ibpR">–</dd>
+        <dt class="sep"></dt>
+        <dt data-k="k119">Limit \(-\pi^4/45\)</dt><dd>−2.1646</dd>
+      </dl>
+      <p class="cap" style="margin:.75rem 0 0" data-k="k120">At any cutoff the first number equals the sum of the other two. As \(X\) grows the boundary term dies off like \(-X^3e^{-X}/3\), and the two shaded areas become equal.</p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:1.5rem">
+    <h3 data-k="k121">Why both routes agree: a Lagrange multiplier</h3>
+    <p data-k="k122">Problem 7.45 differentiates \(U(T,V)\) along the constraint \(S(T,V) = S_0\), the textbook setting for a Lagrange multiplier. Introduce \(L = U - \lambda(S - S_0)\) and choose \(\lambda\) so that \(\partial L/\partial T = 0\). The \(dT\) term then drops out, and the constrained derivative becomes an ordinary partial derivative with \(T\) and \(V\) independent:</p>
+    <div class="eq multi"><span class="eqp">\( \displaystyle \lambda = \frac{(\partial U/\partial T)_V}{(\partial S/\partial T)_V} = \frac{C_V}{C_V/T} = T, \)</span><span class="eqp">\( \displaystyle \left(\frac{\partial U}{\partial V}\right)_S = \left(\frac{\partial U}{\partial V}\right)_T - T\left(\frac{\partial S}{\partial V}\right)_T = aT^4 - \frac43\,aT^4. \)</span></div>
+    <p data-k="k123">The multiplier is the temperature itself. That isn't luck: it follows from \(dU = T\,dS\) at fixed \(V\), for any system. With \(\lambda = T\) the Lagrangian is \(L = U - TS + TS_0 = F + TS_0\), so \(P = -(\partial L/\partial V)_T = -(\partial F/\partial V)_T\). The multiplier method <em>is</em> the Legendre transform \(U \to F\). The two terms of Method 1 are \(-(\partial U/\partial V)_T\) and \(+\lambda(\partial S/\partial V)_T\), and the calculation is letter for letter that of Problem 7.46(c). The constraint you handled by hand in 7.45 was already taken care of the moment you defined \(F\).</p>
+  </div>
+
+  <div class="fig">
+    <div>
+      <div class="canvas-holder"><canvas id="lagCanvas" aria-label="The temperature-volume plane with contours of constant entropy and constant energy, and the gradients of U and of T times S at a draggable point"></canvas></div>
+      <div class="legend" data-k="k124">
+        <span><span class="swatch line" style="background:var(--muted)"></span>Adiabats \(VT^3 = \text{const}\)</span>
+        <span><span class="swatch dash" style="border-color:var(--sun)"></span>\(U = \text{const}\)</span>
+        <span><span class="swatch" style="background:var(--cool)"></span>\(\nabla U\)</span>
+        <span><span class="swatch" style="background:var(--planck)"></span>\(\lambda\nabla S\)</span>
+        <span><span class="swatch" style="background:var(--approx)"></span>\(\nabla L = \nabla U - \lambda\nabla S\)</span>
+      </div>
+    </div>
+    <div class="panel">
+      <dl class="stats">
+        <dt data-k="k125">Multiplier \(\lambda\)</dt><dd id="lgL">–</dd>
+        <dt data-k="k126">\((\partial U/\partial V)_T = T^4\)</dt><dd id="lgA">–</dd>
+        <dt data-k="k127">\(\lambda(\partial S/\partial V)_T = \frac43 T^4\)</dt><dd id="lgB">–</dd>
+        <dt class="sep"></dt>
+        <dt data-k="k128">\(P = -\partial L/\partial V = \frac13 T^4\)</dt><dd id="lgP">–</dd>
+      </dl>
+      <p class="cap" style="margin:.75rem 0 0" data-k="k129">Drag the point (units with \(a = 1\)). The gradients are drawn with the same scale on both axes. Choosing \(\lambda\) lines up the \(T\)-components of \(\nabla U\) and \(\lambda\nabla S\), so what is left, \(\nabla L\), points purely along \(V\), and its length is the pressure \(\frac13 T^4\). Whatever the point, \(\lambda\) equals its \(T\).</p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:1.5rem">
+    <p class="boxnote" data-k="k130"><strong>What about fixed \(N\), and \(\mu = 0\).</strong> The derivative is really \((\partial U/\partial V)_{S,N}\), so one could add a second multiplier, \(L = U - \lambda(S - S_0) - \nu(N - N_0)\). But \(S\) and \(N\) both depend only on \(VT^3\), so the two constraints aren't independent (\(\nabla S \parallel \nabla N\)), the multipliers aren't unique, and \(\nu = 0\) works. Physically this is the photon's zero chemical potential. The Euler relation \(U = TS - PV + \mu N\) with our results gives \(TS - PV = \frac43 aT^4V - \frac13 aT^4V = U\), so \(\mu N = 0\); equivalently \(G = F + PV = -\frac13 U + \frac13 U = 0\). The same \(\mu = 0\) is why maximizing entropy at fixed mean energy, with no constraint on photon number, gives the Planck distribution \(\bar n = 1/(e^{\beta hf} - 1)\) with multiplier \(\beta = 1/k_{\mathrm{B}}T\): the \(\lambda = T\) above told the same story in the energy representation.</p>
+    <div class="tablewrap"><table class="cmp" data-k="k131">
+      <thead><tr><th>Method</th><th>Key idea</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>Chain rule</td><td>\((\partial T/\partial V)_S = -T/3V\) from \(V = bT^{-3}\)</td><td>Two competing effects</td></tr>
+        <tr><td>Natural variables</td><td>\(U(S,V) \propto V^{-1/3}S^{4/3}\)</td><td>The textbook route</td></tr>
+        <tr><td>Total differential</td><td>Substitute \(V\,dT = -\frac{T}{3}\,dV\) into \(dU\)</td><td>\((\partial U/\partial V)_T \ne (\partial U/\partial V)_S\)</td></tr>
+        <tr><td>Free energy</td><td>\(P = -(\partial F/\partial V)_T\), \(F = -\frac13 U\)</td><td>No constraint to handle</td></tr>
+        <tr><td>Lagrange multiplier</td><td>\(L = U - \lambda(S - S_0)\), \(\lambda = T\)</td><td>Same as the Legendre transform</td></tr>
+      </tbody>
+    </table></div>
+    <p data-k="k132">All five give \(P = \frac13 U/V\), \(F = -\frac13 U\) and \(\mu = 0\). The full derivations are in the accompanying note, <a href="photon_pressure_note.pdf">“Pressure and free energy of a photon gas”</a> (PDF, in Korean).</p>
+  </div>
 </section>
 
 <!-- ============ CMB ============ -->
@@ -429,7 +557,7 @@ html :lang(ko) em, html[data-lang="ko"] em{font-weight:600}
 
 <footer>
   <div class="wrap">
-    <p data-k="k89">Created by Claude Opus 5.5, based on the lecture notes by Sang Hoon Lee on quantum statistics (Section 7.4, Blackbody Radiation, with Problems 7.39, 7.40, 7.44, 7.45 and 7.46).</p>
+    <p data-k="k89">Created by Claude Opus 5.5, based on the lecture notes by Sang Hoon Lee on quantum statistics (Section 7.4, Blackbody Radiation, with Problems 7.39, 7.40, 7.44, 7.45 and 7.46), and on the note “Pressure and free energy of a photon gas” (Schroeder 7.45, 7.46).</p>
     <p data-k="k90">Constants: \(h = 6.626 \times 10^{-34}\ \mathrm{J\,s}\), \(k_{\mathrm{B}} = 1.381 \times 10^{-23}\ \mathrm{J/K}\), \(c = 2.998 \times 10^8\ \mathrm{m/s}\), \(\sigma = 5.670 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}\). Colors use an analytic fit to the CIE 1931 color-matching functions (Wyman, Sloan and Shirley, 2013). Equations typeset with MathJax.</p>
   </div>
 </footer>
@@ -643,6 +771,145 @@ function totalsRender(){
   $('qS').innerHTML = sci(SIGMA*Math.pow(T,4),2) + ' W/m<sup>2</sup>';
 }
 $('tS2').addEventListener('input', e => { QT.T = Math.pow(10, +e.target.value); totalsRender(); });
+
+
+/* ================= PRESSURE: ADIABAT VS ISOTHERM ================= */
+const AD = {gas:'ph', V:1};
+function arrow(c, x0, y0, x1, y1, col, w){
+  const a = Math.atan2(y1-y0, x1-x0), L = Math.hypot(x1-x0, y1-y0), hd = Math.min(10, L*0.4);
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w || 2.5; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1 - hd*0.8*Math.cos(a), y1 - hd*0.8*Math.sin(a)); c.stroke();
+  if (L < 2) return; c.beginPath(); c.moveTo(x1,y1); c.lineTo(x1 - hd*Math.cos(a-0.4), y1 - hd*Math.sin(a-0.4)); c.lineTo(x1 - hd*Math.cos(a+0.4), y1 - hd*Math.sin(a+0.4)); c.closePath(); c.fill();
+}
+function advRender(){
+  const c = advCtx; if (!c) return;
+  const W=640, H=360, ph = AD.gas==='ph', al = ph ? -1/3 : -2/3, V = AD.V;
+  document.querySelectorAll('[data-gas]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gas===AD.gas)));
+  const U = Math.pow(V, al), T = ph ? Math.pow(V,-1/3) : Math.pow(V,-2/3);
+  $('advVOut').textContent = V.toFixed(2); $('advT').textContent = T.toFixed(3); $('advU').textContent = U.toFixed(3); $('advR').textContent = ph ? '1/3' : '2/3';
+  c.clearRect(0,0,W,H); c.fillStyle = C.surface; c.fillRect(0,0,W,H);
+  // left: U against V
+  const L=52, R=W-250, T0=18, B=H-44, Vmax=3.2, Umax=2.6;
+  const X = v => L + v/Vmax*(R-L), Y = u => B - u/Umax*(B-T0);
+  c.strokeStyle = C.rule; c.lineWidth = 1; c.font = '12px '+SANS; c.fillStyle = C.muted; c.textAlign = 'center';
+  for (let v=1; v<=3; v++){ c.beginPath(); c.moveTo(X(v),T0); c.lineTo(X(v),B); c.stroke(); c.fillText(String(v), X(v), B+16); }
+  c.textAlign = 'right'; for (let u=1; u<=2; u++){ c.beginPath(); c.moveTo(L,Y(u)); c.lineTo(R,Y(u)); c.stroke(); c.fillText(String(u), L-6, Y(u)+4); }
+  c.strokeStyle = C.muted; c.lineWidth = 1.2; c.beginPath(); c.moveTo(L,T0); c.lineTo(L,B); c.lineTo(R,B); c.stroke();
+  rich(c, (L+R)/2, H-8, 14, [['V','i'],['/','r'],['V','i'],['0','sub']], 'center');
+  rich(c, L+6, T0+12, 14, [['U','i'],['/','r'],['U','i'],['0','sub']], 'left');
+  c.save(); c.beginPath(); c.rect(L, T0, R-L, B-T0); c.clip();
+  // isotherm through the current point
+  c.strokeStyle = C.cool; c.lineWidth = 2; c.setLineDash([6,4]); c.beginPath();
+  if (ph){ c.moveTo(X(0), Y(0)); c.lineTo(X(Vmax), Y(U/V*Vmax)); } else { c.moveTo(X(0), Y(U)); c.lineTo(X(Vmax), Y(U)); }
+  c.stroke(); c.setLineDash([]);
+  // adiabat
+  c.strokeStyle = C.planck; c.lineWidth = 2.5; c.beginPath();
+  const vmin = Math.pow(2.3, 1/al); for (let q=0; q<=200; q++){ const v = vmin + q/200*(Vmax-vmin), u = Math.pow(v, al); q ? c.lineTo(X(v),Y(u)) : c.moveTo(X(v),Y(u)); } c.stroke();
+  c.restore();
+  // point
+  c.fillStyle = C.ink; c.beginPath(); c.arc(X(V), Y(U), 5, 0, 7); c.fill();
+  c.font = '12px '+SANS; c.textAlign = 'left';
+  c.fillStyle = C.planck; c.fillText(tr('fixed S: slope ','S 고정: 기울기 ') + (ph ? '−U/3V' : '−2U/3V'), X(Math.min(2.2, Vmax-0.9)), Y(Math.pow(Math.min(2.2,Vmax-0.9), al)) - 10);
+  c.fillStyle = C.cool; const xi = ph ? Math.min(Vmax*0.62, 2.4/(U/V)) : 2.1, yi = ph ? U/V*xi : U;
+  c.fillText(tr('fixed T: slope ','T 고정: 기울기 ') + (ph ? '+U/V' : '0'), X(xi) + (ph ? 8 : 0), Y(yi) - (ph ? 0 : 8));
+  // right: bars of the pressure in units of U0/V0
+  const bx = W-230, bw = 210, P = -al*U/V, iso = ph ? -U/V : 0, cool = P - iso;
+  const items = [[tr('fixed-T term','T 고정 항'), iso, C.cool], [tr('cooling term','냉각 항'), cool, C.sun], [tr('pressure P = sum','압력 P = 합'), P, C.planck]];
+  const scale = 70 / Math.max(1, Math.abs(iso), cool) , x0 = bx + bw*0.45;
+  c.fillStyle = C.ink; c.font = '600 13px '+SANS; c.textAlign = 'left';
+  c.fillText(tr('P in units of U₀/V₀','P (단위 U₀/V₀)'), bx, T0+10);
+  c.strokeStyle = C.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, T0+30); c.lineTo(x0, T0+36+items.length*70); c.stroke();
+  items.forEach(([name, v, col], i) => {
+    const y = T0 + 46 + i*70;
+    c.fillStyle = C.muted; c.font = '12px '+SANS; c.textAlign = 'left'; c.fillText(name, bx, y);
+    const w = v*scale; c.fillStyle = col; c.globalAlpha = i===2 ? 1 : 0.8; c.fillRect(Math.min(x0, x0+w), y+10, Math.max(Math.abs(w), 1.5), 20); c.globalAlpha = 1;
+    c.fillStyle = C.ink; c.font = '12px '+SANS; c.textAlign = w < 0 ? 'right' : 'left';
+    c.fillText((v>=0?'+':'−') + Math.abs(v).toFixed(3), w < 0 ? x0 + w - 5 : x0 + Math.max(w,0) + 5, y+24);
+  });
+  c.fillStyle = C.muted; c.font = '11px '+SANS; c.textAlign = 'left';
+  c.fillText(tr('fixed T: −(∂U/∂V) at fixed T','T 고정 항: T를 고정한 −∂U/∂V'), bx, H-30); c.fillText(tr('cooling: the rest, from T falling','냉각 항: 나머지, T가 내려가는 효과'), bx, H-14);
+}
+document.querySelectorAll('[data-gas]').forEach(b => b.addEventListener('click', () => { AD.gas = b.dataset.gas; advRender(); }));
+$('advV').addEventListener('input', e => { AD.V = +e.target.value; advRender(); });
+
+/* ================= INTEGRATION BY PARTS ================= */
+const IB = {X:4};
+const ibF = x => x <= 0 ? 0 : x*x*Math.log(-Math.expm1(-x));
+const ibG = x => x <= 0 ? 0 : -x*x*x/(3*Math.expm1(x));
+function simpson(f, a, b, n){ n = n || 2000; const hh = (b-a)/n; let s = f(a)+f(b); for (let i=1;i<n;i++) s += f(a+i*hh)*(i%2?4:2); return s*hh/3; }
+function ibpRender(){
+  const c = ibpCtx; if (!c) return;
+  const W=640, H=300, Xc = IB.X, xmax = 14, ymin = -0.9;
+  $('ibpXOut').textContent = Xc.toFixed(2);
+  const Lv = simpson(ibF, 0, Xc), Bv = Xc*Xc*Xc*Math.log(-Math.expm1(-Xc))/3, Rv = simpson(ibG, 0, Xc);
+  $('ibpL').textContent = Lv.toFixed(4).replace('-','−'); $('ibpB').textContent = Bv.toFixed(4).replace('-','−'); $('ibpR').textContent = Rv.toFixed(4).replace('-','−');
+  c.clearRect(0,0,W,H); c.fillStyle = C.surface; c.fillRect(0,0,W,H);
+  const L=54, R=16, T=20, B=40, X = x => L + x/xmax*(W-L-R), Y = y => T + (0-y)/(0-ymin)*(H-T-B) + 6;
+  c.strokeStyle = C.rule; c.lineWidth = 1; c.fillStyle = C.muted; c.font = '12px '+SANS; c.textAlign = 'center';
+  for (let x=2; x<=xmax; x+=2){ c.beginPath(); c.moveTo(X(x), Y(0)); c.lineTo(X(x), Y(ymin)); c.stroke(); c.fillText(String(x), X(x), H-B+20); }
+  c.textAlign = 'right'; [-0.8,-0.4].forEach(y => { c.beginPath(); c.moveTo(L, Y(y)); c.lineTo(W-R, Y(y)); c.stroke(); c.fillText(String(y).replace('-','−'), L-6, Y(y)+4); });
+  c.fillText('0', L-6, Y(0)+4);
+  // shaded areas up to X
+  c.fillStyle = C.cool; c.globalAlpha = 0.25; c.beginPath(); c.moveTo(X(0), Y(0)); for (let q=0;q<=300;q++){ const x = q/300*Xc; c.lineTo(X(x), Y(ibF(x))); } c.lineTo(X(Xc), Y(0)); c.closePath(); c.fill();
+  c.fillStyle = C.planck; c.globalAlpha = 0.18; c.beginPath(); c.moveTo(X(0), Y(0)); for (let q=0;q<=300;q++){ const x = q/300*Xc; c.lineTo(X(x), Y(ibG(x))); } c.lineTo(X(Xc), Y(0)); c.closePath(); c.fill(); c.globalAlpha = 1;
+  [[ibF, C.cool, 2.5], [ibG, C.planck, 2.5]].forEach(([f, col, w]) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let q=0;q<=600;q++){ const x = q/600*xmax; q ? c.lineTo(X(x), Y(f(x))) : c.moveTo(X(x), Y(f(x))); } c.stroke(); });
+  c.strokeStyle = C.muted; c.lineWidth = 1.2; c.beginPath(); c.moveTo(L, T); c.lineTo(L, Y(ymin)); c.moveTo(L, Y(0)); c.lineTo(W-R, Y(0)); c.stroke();
+  c.strokeStyle = C.ink; c.setLineDash([4,3]); c.beginPath(); c.moveTo(X(Xc), T); c.lineTo(X(Xc), Y(ymin)); c.stroke(); c.setLineDash([]);
+  rich(c, X(Xc)+5, T+10, 14, [['X','i']], 'left');
+  rich(c, (L+W-R)/2, H-6, 14, [['x','i'],[' = ','r'],['hf','i'],['/','r'],['k','i'],['B','sub'],['T','i']], 'center');
+}
+$('ibpX').addEventListener('input', e => { IB.X = +e.target.value; ibpRender(); });
+
+/* ================= LAGRANGE MULTIPLIER IN THE (V, T) PLANE ================= */
+const LG = {V:0.4, T:1.2, drag:false};
+const LGR = {V0:0.05, V1:1.25, T0:0.6, T1:1.6};
+function lagGeom(){ const W=640, H=380, L=60, B=40, Tp=14; const sc = Math.min((W-L-16)/(LGR.V1-LGR.V0), (H-B-Tp)/(LGR.T1-LGR.T0));
+  return {W, H, L, B, Tp, sc, X: v => L + (v-LGR.V0)*sc, Y: t => H-B - (t-LGR.T0)*sc, iX: x => LGR.V0 + (x-L)/sc, iY: y => LGR.T0 + (H-B-y)/sc}; }
+function lagRender(){
+  const c = lagCtx; if (!c) return;
+  const g = lagGeom(), {W, H, X, Y} = g, V = LG.V, T = LG.T;
+  const Xr = X(LGR.V1), Yt = Y(LGR.T1);
+  c.clearRect(0,0,W,H); c.fillStyle = C.surface; c.fillRect(0,0,W,H);
+  c.save(); c.beginPath(); c.rect(X(LGR.V0), Yt, Xr-X(LGR.V0), Y(LGR.T0)-Yt); c.clip();
+  // contours: adiabats V T^3 = s, energy V T^4 = u
+  const contour = (pw, k, col, dash, w) => { c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash); c.beginPath(); for (let q=0;q<=160;q++){ const t = LGR.T0 + q/160*(LGR.T1-LGR.T0), v = k/Math.pow(t,pw); q ? c.lineTo(X(v),Y(t)) : c.moveTo(X(v),Y(t)); } c.stroke(); c.setLineDash([]); };
+  for (let i=-6;i<=8;i++){ contour(3, Math.pow(1.35,i)*0.3, C.rule, [], 1); contour(4, Math.pow(1.35,i)*0.3, C.sun, [3,4], 1); }
+  contour(3, V*T*T*T, C.muted, [], 2);
+  c.restore();
+  // axes
+  c.strokeStyle = C.muted; c.lineWidth = 1.2; c.beginPath(); c.moveTo(X(LGR.V0), Yt); c.lineTo(X(LGR.V0), Y(LGR.T0)); c.lineTo(Xr, Y(LGR.T0)); c.stroke();
+  c.fillStyle = C.muted; c.font = '12px '+SANS; c.textAlign = 'center';
+  [0.25,0.5,0.75,1].forEach(v => c.fillText(String(v), X(v), Y(LGR.T0)+16)); c.textAlign = 'right'; [0.8,1,1.2,1.4].forEach(t => c.fillText(String(t), X(LGR.V0)-6, Y(t)+4));
+  rich(c, (X(LGR.V0)+Xr)/2, H-8, 14, [['V','i']], 'center'); rich(c, X(LGR.V0)-30, Yt+12, 14, [['T','i']], 'left');
+  // gradients as (d/dV, d/dT), equal scale
+  const gU = [T**4, 4*T**3*V], lam = T, gS = [4/3*T**3, 4*T*T*V], lS = [lam*gS[0], lam*gS[1]], gL = [gU[0]-lS[0], gU[1]-lS[1]];
+  const f3 = v => v.toFixed(3), k = 130/Math.hypot(...gU), px = X(V), py = Y(T);
+  arrow(c, px, py, px + k*lS[0], py - k*lS[1], C.planck, 3);
+  arrow(c, px, py, px + k*gU[0], py - k*gU[1], C.cool, 3);
+  // tips at the same height: the leftover is purely along V
+  c.strokeStyle = C.approx; c.setLineDash([3,3]); c.lineWidth = 1.2; c.beginPath(); c.moveTo(px + k*lS[0], py - k*lS[1]); c.lineTo(px + k*gU[0], py - k*gU[1]); c.stroke(); c.setLineDash([]);
+  arrow(c, px, py, px + k*gL[0], py - k*gL[1], C.approx, 3.5);
+  c.fillStyle = C.ink; c.beginPath(); c.arc(px, py, 5.5, 0, 7); c.fill();
+  c.font = '13px '+SANS; c.textAlign = 'right'; c.fillStyle = C.cool; c.fillText('∇U', px + k*gU[0] - 8, py - k*gU[1] + 2);
+  c.fillStyle = C.planck; c.textAlign = 'left'; c.fillText('λ∇S', px + k*lS[0] + 8, py - k*lS[1] + 2);
+  c.fillStyle = C.approx; c.textAlign = 'center'; c.fillText('∇L', Math.max(X(LGR.V0) + 14, px + k*gL[0]/2), py + 20);
+  c.fillStyle = C.muted; c.textAlign = 'right'; c.fillText(tr('drag the point','점을 끌어 보세요'), Xr - 4, Yt + 14);
+  // side readout
+  const sx = Xr + 30; c.textAlign = 'left'; c.font = '13px '+SANS; c.fillStyle = C.ink;
+  rich(c, sx, Yt+40, 15, [['∇','r'],['U','i'],[' = (','r'],['T','i'],['4','sup'],[', 4','r'],['T','i'],['3','sup'],['V','i'],[')','r']], 'left');
+  rich(c, sx, Yt+70, 15, [['∇','r'],['S','i'],[' = (','r'],['4','r'],['T','i'],['3','sup'],['/3, 4','r'],['T','i'],['2','sup'],['V','i'],[')','r']], 'left');
+  c.fillStyle = C.muted; c.font = '12px '+SANS; c.fillText(tr('components (∂/∂V, ∂/∂T)','성분 (∂/∂V, ∂/∂T)'), sx, Yt+94);
+  c.fillStyle = C.planck; rich(c, sx, Yt+136, 15, [['λ = ','r'],['T','i'],[' = '+f3(lam),'r']], 'left');
+  c.fillStyle = C.approx; rich(c, sx, Yt+166, 15, [['∇','r'],['L','i'],[' = (−','r'],['T','i'],['4','sup'],['/3, 0)','r']], 'left');
+  c.fillStyle = C.muted; c.font = '12px '+SANS; c.fillText(tr('purely along V','순전히 V 방향'), sx, Yt+190);
+  $('lgL').textContent = f3(lam); $('lgA').textContent = f3(gU[0]); $('lgB').textContent = f3(lS[0]); $('lgP').textContent = f3(-gL[0]);
+}
+(function(){ const cv = $('lagCanvas'); cv.style.touchAction = 'none'; cv.style.cursor = 'grab';
+  const set = e => { const r = cv.getBoundingClientRect(), s = 640/r.width, g = lagGeom();
+    LG.V = Math.max(0.12, Math.min(1.15, g.iX((e.clientX-r.left)*s))); LG.T = Math.max(0.7, Math.min(1.5, g.iY((e.clientY-r.top)*s))); lagRender(); };
+  cv.addEventListener('pointerdown', e => { LG.drag = true; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; set(e); });
+  cv.addEventListener('pointermove', e => { if (LG.drag) set(e); });
+  const end = () => { LG.drag = false; cv.style.cursor = 'grab'; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+})();
 
 /* ================= SUN AND EARTH ================= */
 const E = {Ts:5772, d:1, alb:0, gh:false};
@@ -994,7 +1261,7 @@ presetButtons('presetBtns2', QT, 'tS2', totalsRender);
   b.addEventListener('click', () => { QT.T = 1.5e7; $('tS2').value = Math.log10(1.5e7).toFixed(3); totalsRender(); });
   $('presetBtns2').appendChild(b); })();
 $('tS').value = Math.log10(SP.T).toFixed(3); $('tS2').value = Math.log10(QT.T).toFixed(3);
-let modeCtx, rjCtx, specCtx, earthCtx, geoCtx, boxCtx, histCtx;
+let modeCtx, rjCtx, specCtx, earthCtx, geoCtx, boxCtx, histCtx, advCtx, ibpCtx, lagCtx;
 function layout(){
   modeCtx = fit($('modeCanvas'), 440, 300);
   rjCtx = fit($('rjCanvas'), 440, 300);
@@ -1004,9 +1271,12 @@ function layout(){
   orbitCtx = fit($('orbitCanvas'), 900, 400);
   boxCtx = fit($('boxCanvas'), 640, 330);
   histCtx = fit($('histCanvas'), 640, 210);
+  advCtx = fit($('advCanvas'), 640, 360);
+  ibpCtx = fit($('ibpCanvas'), 640, 300);
+  lagCtx = fit($('lagCanvas'), 640, 380);
   redrawAll();
 }
-function redrawAll(){ modeRender(); specRender(); totalsRender(); earthRender(); geoRender(); boxDraw(); histDraw(); simStats(); orbitDraw(); }
+function redrawAll(){ modeRender(); specRender(); totalsRender(); advRender(); ibpRender(); lagRender(); earthRender(); geoRender(); boxDraw(); histDraw(); simStats(); orbitDraw(); }
 window.addEventListener('langchange', () => { document.querySelectorAll('[data-p]').forEach(b => { const p = PRESETS.find(q => q.k===b.dataset.p); if (p) b.textContent = tr(p.name,p.ko); }); $('orbitPlay').textContent = ORB.running ? tr('Pause orbit','공전 멈춤') : tr('Play orbit','공전 재생'); redrawAll(); });
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 80); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); redrawAll(); });
@@ -1077,7 +1347,7 @@ window.I18N_KO={
 "k34": "합계: 에너지, 광자 수, 엔트로피, 압력",
 "k35": "\\(\\int_0^\\infty x^3/(e^x-1)\\,dx = \\pi^4/15\\)로 스펙트럼을 적분하면 전체 에너지를 얻고, 나머지도 따라 나옵니다:",
 "k36": "온도를 두 배로 하면 에너지는 16배가 됩니다. 차원 분석만으로도 짐작할 수 있습니다: 광자 하나가 \\(k_{\\mathrm{B}}T\\) 정도를 나르고, 관련된 길이는 광자의 전형적인 파장 \\(hc/k_{\\mathrm{B}}T\\)뿐입니다. 상태 밀도(문제 7.40)는 \\(g(\\varepsilon) = 8\\pi V\\varepsilon^2/(hc)^3\\)입니다.",
-"k37": "여기서 \\(a = 8\\pi^5 k_{\\mathrm{B}}^4 V/15(hc)^3\\)이고 \\(\\int_0^\\infty x^2/(e^x-1)\\,dx = 2\\zeta(3) \\approx 2.404\\)입니다(문제 7.44). \\(S\\)와 \\(N\\)은 \\(V(k_{\\mathrm{B}}T/hc)^3\\)에 똑같이 의존하므로 광자 하나당 엔트로피는 상수 \\(S/N \\approx 3.6\\,k_{\\mathrm{B}}\\)입니다. 압력(문제 7.45)과 자유 에너지(문제 7.46)는",
+"k37": "여기서 \\(a = 8\\pi^5 k_{\\mathrm{B}}^4/15(hc)^3\\)이고 \\(\\int_0^\\infty x^2/(e^x-1)\\,dx = 2\\zeta(3) \\approx 2.404\\)입니다(문제 7.44). \\(S\\)와 \\(N\\)은 \\(V(k_{\\mathrm{B}}T/hc)^3\\)에 똑같이 의존하므로 광자 하나당 엔트로피는 상수 \\(S/N \\approx 3.6\\,k_{\\mathrm{B}}\\)입니다. 압력(문제 7.45)과 자유 에너지(문제 7.46)는 (자세한 유도는 <a href=\"#pressure\">아래</a>)",
 "k38": "이며, \\(F\\)는 모드마다 \\(-k_{\\mathrm{B}}T\\ln Z\\)로 구해도 같은 결과입니다. 온도를 골라 숫자를 보세요.",
 "k39": "<span class=\"lt\">온도 \\(T\\)<\/span>",
 "k40": "위의 조절 막대와 따로 움직이므로 두 온도를 비교할 수 있습니다.",
@@ -1129,7 +1399,48 @@ window.I18N_KO={
 "k86": "태양 상수",
 "k87": "실제 평균 지표 온도",
 "k88": "층 하나짜리 모형은 너무 높게 나오는데(303 K), 실제 대기는 완전히 불투명한 층 하나가 아니기 때문입니다. 실제 온실(비닐하우스)은 대부분 다른 방식, 곧 대류에 의한 냉각을 막는 방식으로 작동합니다. 기본 태양 온도 5772 K는 태양 상수 1370 W/m²를 약 1% 이내로 재현합니다.",
-"k89": "양자 통계에 관한 이상훈 교수의 강의 노트(7.4절, 흑체 복사, 문제 7.39, 7.40, 7.44, 7.45, 7.46 포함)를 바탕으로 Claude Opus 5.5가 만들었습니다.",
+"k92": "압력과 자유 에너지를 구하는 다섯 가지 방법",
+"k93": "문제 7.45와 7.46은 같은 압력을 두 가지 방식으로 구하게 합니다. \\(U = aT^4V\\)로 쓰고 \\(a = 8\\pi^5k_{\\mathrm{B}}^4/15(hc)^3\\) \\(= 4\\sigma/c\\) \\(\\approx 7.57 \\times 10^{-16}\\ \\mathrm{J\\,m^{-3}\\,K^{-4}}\\)로 두면 \\(S = \\frac43 aT^3V\\)입니다. 어려운 점은 \\(P = -(\\partial U/\\partial V)_{S,N}\\)가 \\(S\\)를 고정하는데, \\(U\\)는 \\(T\\)와 \\(V\\)로 쓰여 있다는 것입니다. \\(V\\)가 변할 때 \\(S\\)를 고정하려면 \\(T\\)도 함께 변해야 합니다. \\(S\\)와 \\(N\\)은 둘 다 \\(VT^3\\)에만 의존하므로 두 조건은 사실상 하나, 곧 단열선 \\(VT^3 = \\text{일정}\\) (\\(V = bT^{-3}\\))입니다. (어차피 광자 수는 보존되지 않으며, \\(N\\)은 \\(T\\)와 \\(V\\)로 정해집니다.)",
+"k94": "방법 1: 연쇄 법칙",
+"k95": "단열선 위에서 \\((\\partial T/\\partial V)_S = -T/3V\\)입니다. \\(U = aT^4\\cdot V\\)에 곱의 미분을 적용하면 두 항이 나옵니다.",
+"k96": "첫 항은 온도가 그대로일 때 상자가 커지면 에너지가 늘어난다는 효과이고, 둘째 항은 단열 팽창하면 기체가 식어 에너지가 묽어진다는 효과입니다. 둘째 항이 이기므로 \\(P > 0\\)입니다.",
+"k97": "방법 2: 자연 변수",
+"k98": "\\(S = \\frac43 aT^3V\\)를 \\(T\\)에 대해 풀어 대입하면 \\(U \\propto V^{-1/3}S^{4/3}\\)입니다. 이제 \\(U = U(S,V)\\)이므로 미분이 바로 됩니다: \\(P = -(\\partial U/\\partial V)_S = \\frac13 U/V\\). \\(dU = T\\,dS - P\\,dV + \\mu\\,dN\\)이 \\(P\\)를 \\(U(S,V,N)\\)의 편미분으로 정의하므로 이것이 가장 정석적인 방법입니다. 지수만 보면 됩니다: \\(S\\)를 고정했을 때 \\(U \\propto V^{\\alpha}\\)이면 \\(P = -\\alpha\\,U/V\\)입니다. 광자는 \\(\\alpha = -1/3\\)이고, 단열선이 \\(TV^{2/3} = \\text{일정}\\)인 단원자 이상 기체는 \\(\\alpha = -2/3\\), 곧 \\(P = \\frac23 U/V\\)입니다. 일반적으로 \\(\\varepsilon \\propto p^s\\)이면 \\(P = \\frac{s}{3}\\,U/V\\)입니다.",
+"k99": "방법 3: 전미분",
+"k100": "\\(dU = 4aT^3V\\,dT + aT^4\\,dV\\)에 단열선 조건 \\(V\\,dT = -\\frac{T}{3}\\,dV\\)를 넣으면 \\(dU = -\\frac13 aT^4\\,dV\\)입니다. 내용은 방법 1과 같지만, \\((\\partial U/\\partial V)_T \\ne (\\partial U/\\partial V)_S\\)라는 점이 더 분명히 드러납니다. \\((\\partial U/\\partial V)_T = U/V\\)를 압력으로 착각하면 부호와 크기가 모두 틀린 \\(P = -U/V\\)를 얻습니다.",
+"k101": "<span><span class=\"swatch line\" style=\"background:var(--planck)\"></span>단열선, \\(S\\) 고정</span> <span><span class=\"swatch dash\" style=\"border-color:var(--cool)\"></span>등온선, \\(T\\) 고정</span>",
+"k102": "광자 기체",
+"k103": "단원자 이상 기체",
+"k104": "<span class=\"lt\">단열선을 따라 부피 \\(V/V_0\\)</span>",
+"k105": "온도 \\(T/T_0\\)",
+"k106": "에너지 \\(U/U_0\\)",
+"k107": "\\(PV/U\\)",
+"k108": "단위: 출발점의 \\(U_0\\), \\(V_0\\). 막대는 \\(P\\)를 온도 고정 항 \\(-(\\partial U/\\partial V)_T\\)와 냉각 항 \\(-(\\partial U/\\partial T)_V(\\partial T/\\partial V)_S\\)로 나눈 것입니다. 이상 기체는 \\(T\\)와 \\(N\\)이 고정되면 에너지가 부피에 의존하지 않으므로 첫 항이 0입니다.",
+"k109": "문제 7.46: 자유 에너지",
+"k110": "(a) 정의로부터 \\(F = U - TS = aT^4V\\left(1 - \\frac43\\right) = -\\frac13 U\\)입니다. (b) \\(-(\\partial F/\\partial T)_V = \\frac43 aT^3V = S\\)로 맞습니다. (c) \\(F\\)의 자연 변수가 \\(T\\)와 \\(V\\)이므로, 제약 조건을 처리할 필요 없이 압력이 한 줄에 나옵니다.",
+"k111": "(d) 모드별로: 진동수 \\(f\\)인 모드는 \\(Z = \\sum_n e^{-\\beta nhf} = 1/(1 - e^{-\\beta hf})\\)이므로 \\(F_f = k_{\\mathrm{B}}T\\ln(1 - e^{-\\beta hf})\\)입니다. \\(hf = hcn/2L\\)과 편광 2개를 써서 \\(n\\) 공간의 8분의 1에 대해 더하고 \\(x = \\beta hf\\)로 치환하면",
+"k112": "\\(u = \\ln(1 - e^{-x})\\), \\(dv = x^2\\,dx\\)로 부분적분하면 \\(U\\)를 계산할 때 이미 나온 적분으로 바뀝니다.",
+"k113": "따라서 \\(F = -\\frac13 U\\)로 (a)와 일치합니다. 경계항은 양 끝에서 모두 0이 되고, 부분적분이 남기는 계수 \\(-\\frac13\\)이 곧 \\(F = -\\frac13 U\\), 나아가 \\(P = \\frac13 U/V\\)의 기원입니다.",
+"k114": "<span><span class=\"swatch\" style=\"background:var(--cool)\"></span>\\(x^2\\ln(1 - e^{-x})\\)</span> <span><span class=\"swatch line\" style=\"background:var(--planck)\"></span>\\(-\\frac13\\,x^3/(e^x - 1)\\)</span>",
+"k115": "<span class=\"lt\">적분 위끝 \\(X\\)</span>",
+"k116": "\\(\\int_0^X x^2\\ln(1 - e^{-x})\\,dx\\)",
+"k117": "경계항 \\(\\frac13 X^3\\ln(1 - e^{-X})\\)",
+"k118": "\\(-\\frac13\\int_0^X x^3/(e^x - 1)\\,dx\\)",
+"k119": "극한값 \\(-\\pi^4/45\\)",
+"k120": "위끝이 어디든 첫 번째 값은 나머지 두 값의 합과 같습니다. \\(X\\)가 커지면 경계항은 \\(-X^3e^{-X}/3\\)처럼 사라지고, 두 색칠한 넓이가 같아집니다.",
+"k121": "두 방법이 같은 이유: Lagrange multiplier",
+"k122": "문제 7.45는 제약 조건 \\(S(T,V) = S_0\\)을 따라 \\(U(T,V)\\)를 미분하는 것으로, Lagrange multiplier가 다루는 전형적인 상황입니다. \\(L = U - \\lambda(S - S_0)\\)를 도입하고 \\(\\partial L/\\partial T = 0\\)이 되도록 \\(\\lambda\\)를 고르면 \\(dT\\) 항이 사라지고, 제약이 걸린 미분이 \\(T\\)와 \\(V\\)를 독립 변수로 보는 보통의 편미분이 됩니다.",
+"k123": "Multiplier는 온도 자체입니다. 이는 우연이 아니라 \\(V\\)를 고정했을 때 \\(dU = T\\,dS\\)라는 데서 나오며, 모든 계에서 성립합니다. \\(\\lambda = T\\)를 넣으면 \\(L = U - TS + TS_0 = F + TS_0\\)이므로 \\(P = -(\\partial L/\\partial V)_T = -(\\partial F/\\partial V)_T\\)입니다. 곧 multiplier 방법은 Legendre 변환 \\(U \\to F\\) <strong>그 자체</strong>입니다. 방법 1의 두 항은 \\(-(\\partial U/\\partial V)_T\\)와 \\(+\\lambda(\\partial S/\\partial V)_T\\)이며, 계산은 문제 7.46(c)와 글자 그대로 같습니다. 7.45에서 손으로 처리한 제약 조건은 \\(F\\)를 정의하는 순간 이미 처리되어 있었던 셈입니다.",
+"k124": "<span><span class=\"swatch line\" style=\"background:var(--muted)\"></span>단열선 \\(VT^3 = \\text{일정}\\)</span> <span><span class=\"swatch dash\" style=\"border-color:var(--sun)\"></span>\\(U = \\text{일정}\\)</span> <span><span class=\"swatch\" style=\"background:var(--cool)\"></span>\\(\\nabla U\\)</span> <span><span class=\"swatch\" style=\"background:var(--planck)\"></span>\\(\\lambda\\nabla S\\)</span> <span><span class=\"swatch\" style=\"background:var(--approx)\"></span>\\(\\nabla L = \\nabla U - \\lambda\\nabla S\\)</span>",
+"k125": "Multiplier \\(\\lambda\\)",
+"k126": "\\((\\partial U/\\partial V)_T = T^4\\)",
+"k127": "\\(\\lambda(\\partial S/\\partial V)_T = \\frac43 T^4\\)",
+"k128": "\\(P = -\\partial L/\\partial V = \\frac13 T^4\\)",
+"k129": "점을 끌어 보세요 (\\(a = 1\\)인 단위). 기울기 벡터는 두 축에 같은 축척으로 그렸습니다. \\(\\lambda\\)를 고르면 \\(\\nabla U\\)와 \\(\\lambda\\nabla S\\)의 \\(T\\) 성분이 같아지므로, 남는 \\(\\nabla L\\)은 순전히 \\(V\\) 방향이고 그 길이가 압력 \\(\\frac13 T^4\\)입니다. 어느 점에서든 \\(\\lambda\\)는 그 점의 \\(T\\)와 같습니다.",
+"k130": "<strong>\\(N\\) 고정 조건은? 그리고 \\(\\mu = 0\\).</strong> 원래 미분은 \\((\\partial U/\\partial V)_{S,N}\\)이므로 두 번째 multiplier를 넣어 \\(L = U - \\lambda(S - S_0) - \\nu(N - N_0)\\)로 쓸 수도 있습니다. 그러나 \\(S\\)와 \\(N\\)은 모두 \\(VT^3\\)에만 의존하므로 두 제약은 독립이 아니고(\\(\\nabla S \\parallel \\nabla N\\)), multiplier가 유일하게 정해지지 않으며 \\(\\nu = 0\\)으로 두어도 됩니다. 물리적으로는 이것이 광자의 화학 퍼텐셜 \\(\\mu = 0\\)에 대응합니다. 오일러 관계 \\(U = TS - PV + \\mu N\\)에 결과를 넣으면 \\(TS - PV = \\frac43 aT^4V - \\frac13 aT^4V = U\\)이므로 \\(\\mu N = 0\\)이고, \\(G = F + PV = -\\frac13 U + \\frac13 U = 0\\)으로도 확인됩니다. 같은 이유로, 광자 수 제약 없이 평균 에너지만 고정하고 엔트로피를 최대화하면 multiplier \\(\\beta = 1/k_{\\mathrm{B}}T\\)와 함께 Planck 분포 \\(\\bar n = 1/(e^{\\beta hf} - 1)\\)을 얻습니다. 위의 \\(\\lambda = T\\)는 같은 이야기를 에너지 표현에서 본 것입니다.",
+"k131": "\n      <thead><tr><th>방법</th><th>핵심 아이디어</th><th>드러나는 것</th></tr></thead>\n      <tbody>\n        <tr><td>연쇄 법칙</td><td>\\(V = bT^{-3}\\)에서 \\((\\partial T/\\partial V)_S = -T/3V\\)</td><td>두 효과의 경쟁</td></tr>\n        <tr><td>자연 변수</td><td>\\(U(S,V) \\propto V^{-1/3}S^{4/3}\\)</td><td>가장 정석적인 방법</td></tr>\n        <tr><td>전미분</td><td>\\(dU\\)에 \\(V\\,dT = -\\frac{T}{3}\\,dV\\) 대입</td><td>\\((\\partial U/\\partial V)_T \\ne (\\partial U/\\partial V)_S\\)</td></tr>\n        <tr><td>자유 에너지</td><td>\\(P = -(\\partial F/\\partial V)_T\\), \\(F = -\\frac13 U\\)</td><td>제약 처리가 필요 없음</td></tr>\n        <tr><td>Lagrange multiplier</td><td>\\(L = U - \\lambda(S - S_0)\\), \\(\\lambda = T\\)</td><td>Legendre 변환과 같은 구조</td></tr>\n      </tbody>\n    ",
+"k132": "다섯 방법 모두 \\(P = \\frac13 U/V\\), \\(F = -\\frac13 U\\), \\(\\mu = 0\\)을 줍니다. 자세한 유도는 설명 노트 <a href=\"photon_pressure_note.pdf\">「광자 기체의 압력과 자유 에너지」</a>(PDF)에 있습니다.",
+"k89": "양자 통계에 관한 이상훈 교수의 강의 노트(7.4절, 흑체 복사, 문제 7.39, 7.40, 7.44, 7.45, 7.46 포함)와 설명 노트 「광자 기체의 압력과 자유 에너지」(Schroeder 7.45, 7.46)를 바탕으로 Claude Opus 5.5가 만들었습니다.",
 "k90": "상수: \\(h = 6.626 \\times 10^{-34}\\ \\mathrm{J\\,s}\\), \\(k_{\\mathrm{B}} = 1.381 \\times 10^{-23}\\ \\mathrm{J/K}\\), \\(c = 2.998 \\times 10^8\\ \\mathrm{m/s}\\), \\(\\sigma = 5.670 \\times 10^{-8}\\ \\mathrm{W\\,m^{-2}\\,K^{-4}}\\). 색은 CIE 1931 등색 함수의 해석적 근사(Wyman, Sloan, Shirley, 2013)를 썼습니다. 수식은 MathJax로 조판했습니다."
 };
 (function(){
